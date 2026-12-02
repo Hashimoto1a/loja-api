@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: 'postgres:19'
+    environment:
+       POSTGRES_DB: loja
+       POSTGRES_PASSWORD: loja
+       POSTGRES_USER: loja
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
