@@ -36,13 +36,11 @@ public class User {
     public User(){
     }
 
-    public User(UUID id, String name, String email, String password, Role role, LocalDateTime createAt) {
-        this.id = id;
+    public User(String name, String email, String password, Role role) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.role = role;
-        this.createAt = createAt;
     }
 
     public UUID getId() {
