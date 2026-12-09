@@ -1,6 +1,7 @@
 package com.hashimoto1a.loja_api.exceptions.handler;
 
 import com.hashimoto1a.loja_api.exceptions.EmailAlreadyUsedException;
+import com.hashimoto1a.loja_api.exceptions.InvalidCredentialsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
@@ -34,4 +35,12 @@ public class GlobalExceptionHandler {
 
         return problem;
     }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ProblemDetail handleInvalidCredentials(InvalidCredentialsException except){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, except.getMessage());
+        problem.setTitle("invalid credentials");
+        return problem;
+    }
+
 }
