@@ -1,7 +1,10 @@
 package com.hashimoto1a.loja_api.controllers;
 
+import com.hashimoto1a.loja_api.dto.LoginRequest;
 import com.hashimoto1a.loja_api.dto.RegisterRequest;
+import com.hashimoto1a.loja_api.dto.TokenResponse;
 import com.hashimoto1a.loja_api.dto.UserResponse;
+import com.hashimoto1a.loja_api.services.AuthService;
 import com.hashimoto1a.loja_api.services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -12,14 +15,21 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final AuthService authService;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, AuthService authService) {
         this.userService = userService;
+        this.authService = authService;
     }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse register(@Valid @RequestBody RegisterRequest request){
         return UserResponse.from(userService.register(request));
+    }
+
+    @PostMapping("/login")
+    public TokenResponse login(@Valid @RequestBody LoginRequest request){
+        return authService.login(request);
     }
 }
