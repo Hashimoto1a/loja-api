@@ -5,9 +5,13 @@ import com.hashimoto1a.loja_api.enums.Role;
 import com.hashimoto1a.loja_api.exceptions.EmailAlreadyUsedException;
 import com.hashimoto1a.loja_api.model.User;
 import com.hashimoto1a.loja_api.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -17,6 +21,11 @@ public class UserService {
     public UserService(UserRepository repository, PasswordEncoder passwordEnc){
         this.repository =repository;
         this.passwordEnc = passwordEnc;
+    }
+
+    public User findById(UUID id){
+        return repository.findById(id).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @Transactional
