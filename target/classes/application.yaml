@@ -7,3 +7,9 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:chave-de-desenvolvimento-com-mais-de-32-caracteres}
+    expiration-minutes: 60
