@@ -2,7 +2,7 @@ package com.hashimoto1a.loja_api.services;
 
 import com.hashimoto1a.loja_api.dto.RegisterRequest;
 import com.hashimoto1a.loja_api.enums.Role;
-import com.hashimoto1a.loja_api.exceptions.EmailAlreadyUsedException;
+import com.hashimoto1a.loja_api.exceptions.user.EmailAlreadyUsedException;
 import com.hashimoto1a.loja_api.model.User;
 import com.hashimoto1a.loja_api.repository.UserRepository;
 import org.springframework.http.HttpStatus;

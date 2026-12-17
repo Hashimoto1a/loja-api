@@ -1,4 +1,4 @@
-package com.hashimoto1a.loja_api.exceptions;
+package com.hashimoto1a.loja_api.exceptions.user;
 
 public class InvalidCredentialsException extends RuntimeException {
     public InvalidCredentialsException() {
