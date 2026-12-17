@@ -1,9 +1,9 @@
 package com.hashimoto1a.loja_api.controllers;
 
-import com.hashimoto1a.loja_api.dto.LoginRequest;
-import com.hashimoto1a.loja_api.dto.RegisterRequest;
-import com.hashimoto1a.loja_api.dto.TokenResponse;
-import com.hashimoto1a.loja_api.dto.UserResponse;
+import com.hashimoto1a.loja_api.dto.user.LoginRequest;
+import com.hashimoto1a.loja_api.dto.user.RegisterRequest;
+import com.hashimoto1a.loja_api.dto.user.TokenResponse;
+import com.hashimoto1a.loja_api.dto.user.UserResponse;
 import com.hashimoto1a.loja_api.services.AuthService;
 import com.hashimoto1a.loja_api.services.UserService;
 import jakarta.validation.Valid;

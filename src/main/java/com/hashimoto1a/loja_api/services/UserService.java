@@ -1,6 +1,6 @@
 package com.hashimoto1a.loja_api.services;
 
-import com.hashimoto1a.loja_api.dto.RegisterRequest;
+import com.hashimoto1a.loja_api.dto.user.RegisterRequest;
 import com.hashimoto1a.loja_api.enums.Role;
 import com.hashimoto1a.loja_api.exceptions.user.EmailAlreadyUsedException;
 import com.hashimoto1a.loja_api.model.User;

@@ -1,4 +1,4 @@
-package com.hashimoto1a.loja_api.dto;
+package com.hashimoto1a.loja_api.dto.user;
 
 import com.hashimoto1a.loja_api.enums.Role;
 import com.hashimoto1a.loja_api.model.User;
