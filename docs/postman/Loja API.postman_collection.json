@@ -19,7 +19,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"name\": \"Maria\",\r\n    \"email\": \"maria@gmai.com\",\r\n    \"password\": \"12345678\"\r\n}",
+          "raw": "{\r\n    \"name\": \"Maria\",\r\n    \"email\": \"maria@gmail.com\",\r\n    \"password\": \"12345678\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -53,7 +53,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"email\": \"maria@gmai.com\",\r\n    \"password\": \"12345678\"\r\n}",
+          "raw": "{\r\n    \"email\": \"maria@gmail.com\",\r\n    \"password\": \"12345678\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -82,7 +82,7 @@
         "header": [
           {
             "key": "Authorization",
-            "value": "{{bearer_token_0upt}}"
+            "value": "{{bearer_token_1b9y}}"
           }
         ],
         "url": {
@@ -104,6 +104,10 @@
   "variable": [
     {
       "key": "bearer_token_0upt",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_1b9y",
       "secret": true
     }
   ]
