@@ -3,8 +3,6 @@ package com.hashimoto1a.loja_api.repository.specification;
 import com.hashimoto1a.loja_api.model.Product;
 import org.springframework.data.jpa.domain.Specification;
 
-import java.util.Locale;
-
 public class ProductSpecs {
 
     private ProductSpecs() {
@@ -15,7 +13,8 @@ public class ProductSpecs {
     }
 
     public static Specification<Product> inCategory(Long categoryId){
-        return (root, query, cb) -> cb.equal(root.get("category").get("id"), categoryId);
+        return (root, query, cb) ->
+                cb.equal(root.get("category").get("id"), categoryId);
     }
 
     public static Specification<Product> nameContains(String name){
