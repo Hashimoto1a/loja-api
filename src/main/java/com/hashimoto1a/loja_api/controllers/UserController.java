@@ -1,7 +1,7 @@
 package com.hashimoto1a.loja_api.controllers;
 
 import com.hashimoto1a.loja_api.dto.user.UserResponse;
-import com.hashimoto1a.loja_api.services.UserService;
+import com.hashimoto1a.loja_api.services.user.UserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;

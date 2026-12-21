@@ -1,7 +1,6 @@
-package com.hashimoto1a.loja_api.services;
+package com.hashimoto1a.loja_api.services.user;
 
 import com.hashimoto1a.loja_api.model.User;
-import org.apache.logging.log4j.CloseableThreadContext;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
