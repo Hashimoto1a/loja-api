@@ -3,6 +3,7 @@ package com.hashimoto1a.loja_api.config;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -22,7 +23,12 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
         .sessionManagement(s -> s.sessionCreationPolicy(
                 SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/**", "/actuator/health").permitAll()
+        .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/auth//**", "/actuator/health").permitAll()
+                .requestMatchers(HttpMethod.GET, "/categories/**", "/products/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/categories/**", "/products/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/categories/**", "/products/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/categories/**", "/products/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter()))); //httpBasic(Customizer.withDefaults());
         return http.build();
