@@ -1,4 +1,4 @@
-package com.hashimoto1a.loja_api.controllers;
+package com.hashimoto1a.loja_api.controllers.user;
 
 import com.hashimoto1a.loja_api.dto.user.LoginRequest;
 import com.hashimoto1a.loja_api.dto.user.RegisterRequest;

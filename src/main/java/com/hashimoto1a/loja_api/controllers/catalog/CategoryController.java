@@ -1,8 +1,7 @@
-package com.hashimoto1a.loja_api.controllers;
+package com.hashimoto1a.loja_api.controllers.catalog;
 
 import com.hashimoto1a.loja_api.dto.catalog.CategoryRequest;
 import com.hashimoto1a.loja_api.dto.catalog.CategoryResponse;
-import com.hashimoto1a.loja_api.model.Category;
 import com.hashimoto1a.loja_api.services.catalog.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
