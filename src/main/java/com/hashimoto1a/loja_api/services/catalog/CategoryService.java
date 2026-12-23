@@ -30,7 +30,7 @@ public class CategoryService {
     }
 
     @Transactional
-    public CategoryResponse crete(CategoryRequest request){
+    public CategoryResponse create(CategoryRequest request){
         String name = request.name().trim();
         if(categories.existsByNameIgnoreCase(name)){
             throw new ConflictException("A category with this name already exists");
