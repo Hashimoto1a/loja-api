@@ -8,6 +8,11 @@ spring:
     hibernate:
       ddl-auto: validate
 
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        default-page-size: 20
 
 app:
   jwt:
@@ -17,3 +22,4 @@ app:
   admin:
     email: ${ADMIN_EMAIL:admin@gmail.com}
     password: ${ADMIN_PASSWORD:admin12345}
+
