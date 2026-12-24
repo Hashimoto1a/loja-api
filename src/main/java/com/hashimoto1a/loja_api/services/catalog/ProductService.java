@@ -48,6 +48,7 @@ public class ProductService {
         return ProductResponse.from(products.save(product));
     }
 
+    @Transactional
     public ProductResponse update(Long id, ProductRequest request){
         Product product = findActive(id);
         product.setCategory(findCategory(request.categoryId()));

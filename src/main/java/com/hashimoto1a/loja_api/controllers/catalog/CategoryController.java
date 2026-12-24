@@ -19,6 +19,7 @@ public class CategoryController {
         this.service = service;
     }
 
+    @GetMapping
     public List<CategoryResponse> list(){
         return service.findAll();
     }

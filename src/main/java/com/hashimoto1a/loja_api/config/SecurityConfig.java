@@ -24,7 +24,7 @@ public class SecurityConfig {
         .sessionManagement(s -> s.sessionCreationPolicy(
                 SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth//**", "/actuator/health").permitAll()
+                .requestMatchers("/auth/**", "/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/categories/**", "/products/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/categories/**", "/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/categories/**", "/products/**").hasRole("ADMIN")

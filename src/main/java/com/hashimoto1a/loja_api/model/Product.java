@@ -38,7 +38,7 @@ public class Product {
     private int stockQuantity;
 
     @Column(nullable = false)
-    private boolean active;
+    private boolean active = true;
 
     @Version
     private Long version;

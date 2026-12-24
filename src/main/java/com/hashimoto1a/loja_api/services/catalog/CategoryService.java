@@ -55,7 +55,7 @@ public class CategoryService {
         if(!categories.existsById(id)){
             throw new ResourceNotFoundException("Category not found");
         }
-        if(products.existsCategoryById(id)){
+        if(products.existsByCategoryId(id)){
             throw new ConflictException("The category has products and cannot be deleted");
         }
         categories.deleteById(id);

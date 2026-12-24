@@ -12,7 +12,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
 
-    boolean existsCategoryById(Long categoryId);
+    boolean existsByCategoryId(Long categoryId);
 
     @Override
     @EntityGraph(attributePaths = "category")
