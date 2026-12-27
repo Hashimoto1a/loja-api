@@ -18,6 +18,16 @@ cd loja-api
 
 PostgreSQL starts automatically via Docker Compose.
 
+## Configuration
+For local development, an admin user is created on startup using the defaults defined in 'application.ymal'
+
+| Variable  | Default  |
+|--------------|------------|
+| ADMIN_EMAIL| admin@gmail.com|
+| ADMIN_PASSWORD| admin12345|
+
+**Development only.** In any real deployment, set "ADMIN_EMAIL", "ADMIN_PASSWORD" and "JWT_SECRET" as environment variable. Never reuse the defaults above.
+
 ## Endpoints
 | Method | Route             | Description                  | Auth |
 |--------|-------------------|----------------------------------------|----------|
