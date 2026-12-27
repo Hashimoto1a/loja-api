@@ -20,13 +20,24 @@ PostgreSQL starts automatically via Docker Compose.
 
 ## Endpoints
 | Method | Route             | Description                  | Auth |
-|--------|------------------|----------------------------|------|
-| POST   | /auth/register   | User registration        | No  |
-| POST   | /auth/login      | Login, returns a JWT       | No  |
-| GET    | /users/me        | Authenticated user details    | Yes  |
+|--------|-------------------|----------------------------------------|----------|
+| POST| /auth/register| User registration| No  |
+| POST| /auth/login| Login, returns a JWT| No  |
+| GET | /users/me| Authenticated user details | Yes  |
+| GET| /products | List products (pagination and filters) | No|
+| GET| /products/{id}| Products details| No|
+| POST| /products| Create product| Yes (Adm)|
+| PUT| /products/{id} | Update product| Yes (Adm)|
+| DELETE| /products/{id}| Deactivate product (soft delete)| Yes (Adm)|
+| GET| /categories | List categories | No|
+| POST| /categories| Create category| Yes (Adm)|
+| PUT| /categories/{id} | Update category| Yes (Adm)|
+| DELETE| /categories/{id}| Delete category (if it has no products)| Yes (Adm)|
+
+
 
 ## Roadmap
 - [x] JWT authentication
-- [ ] Product catalog
+- [x] Product catalog
 - [ ] Orders and inventory management
 - [ ] Asynchronous events with RabbitMQ
