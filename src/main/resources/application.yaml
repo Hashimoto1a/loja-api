@@ -8,8 +8,21 @@ spring:
     hibernate:
       ddl-auto: validate
 
+    show-sql: true
+
+
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+        default-page-size: 20
 
 app:
   jwt:
     secret: ${JWT_SECRET:chave-de-desenvolvimento-com-mais-de-32-caracteres}
     expiration-minutes: 60
+
+  admin:
+    email: ${ADMIN_EMAIL:admin@gmail.com}
+    password: ${ADMIN_PASSWORD:admin12345}
+

@@ -1,9 +1,10 @@
 package com.hashimoto1a.loja_api.exceptions.handler;
 
-import com.hashimoto1a.loja_api.exceptions.EmailAlreadyUsedException;
-import com.hashimoto1a.loja_api.exceptions.InvalidCredentialsException;
+import com.hashimoto1a.loja_api.exceptions.catalog.ConflictException;
+import com.hashimoto1a.loja_api.exceptions.catalog.ResourceNotFoundException;
+import com.hashimoto1a.loja_api.exceptions.user.EmailAlreadyUsedException;
+import com.hashimoto1a.loja_api.exceptions.user.InvalidCredentialsException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -42,5 +43,20 @@ public class GlobalExceptionHandler {
         problem.setTitle("invalid credentials");
         return problem;
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    ProblemDetail handleNotFound(ResourceNotFoundException except){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, except.getMessage());
+        problem.setTitle("resource not found");
+        return problem;
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    ProblemDetail handleConflict(ConflictException except){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, except.getMessage());
+        problem.setTitle("conflict");
+        return problem;
+    }
+
 
 }
