@@ -54,4 +54,15 @@ public class Product {
         this.stockQuantity = stockQuantity;
         this.description = description;
     }
+
+    public void decreaseStock(int quantity){
+        if (quantity > stockQuantity){
+            throw new InsufficientStockException(name);
+        }
+        stockQuantity -= quantity;
+    }
+
+    public void increaseStock(int quantity){
+        stockQuantity += quantity;
+    }
 }

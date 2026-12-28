@@ -9,7 +9,7 @@ CREATE TABLE orders(
 
 CREATE TABLE order_items (
     id        BIGSERIAL PRIMARY KEY,
-    order_id  UUID      NOT NULL REFERENCES order (id),
+    order_id  UUID      NOT NULL REFERENCES orders (id),
     product_id  BIGINT  NOT NULL REFERENCES products (id),
     quantity  INTEGER   NOT NULL CHECK (quantity >= 0),
     unit_price  NUMERIC(12,2) NOT NULL CHECK ( unit_price >= 0 )
