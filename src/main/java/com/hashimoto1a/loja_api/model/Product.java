@@ -1,5 +1,6 @@
 package com.hashimoto1a.loja_api.model;
 
+import com.hashimoto1a.loja_api.exceptions.orders.InsufficientStockException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
