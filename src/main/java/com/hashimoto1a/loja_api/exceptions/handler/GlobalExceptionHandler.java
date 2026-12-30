@@ -6,6 +6,7 @@ import com.hashimoto1a.loja_api.exceptions.user.EmailAlreadyUsedException;
 import com.hashimoto1a.loja_api.exceptions.user.InvalidCredentialsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -55,6 +56,14 @@ public class GlobalExceptionHandler {
     ProblemDetail handleConflict(ConflictException except){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, except.getMessage());
         problem.setTitle("conflict");
+        return problem;
+    }
+
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    ProblemDetail handleOptimisticLock(ObjectOptimisticLockingFailureException ex){
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "The stock has been modified by another operation.Please try again");
+        problem.setTitle("Concurrency conflict");
         return problem;
     }
 
