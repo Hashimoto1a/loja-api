@@ -58,5 +58,13 @@ public class OrderService {
                 orElseThrow(() -> new ResourceNotFoundException("Order not found")));
     }
 
+    @Transactional
+    public OrderResponse cancel(UUID userId, UUID orderId) {
+        Order order = orders.findByIdAndUserId(orderId, userId).
+                orElseThrow(() -> new ResourceNotFoundException("Order not found"));
+
+        order.cancel();
+        return OrderResponse.from(order);
+    }
 
 }
