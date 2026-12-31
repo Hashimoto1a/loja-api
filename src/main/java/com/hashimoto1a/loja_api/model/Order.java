@@ -1,6 +1,7 @@
 package com.hashimoto1a.loja_api.model;
 
 import com.hashimoto1a.loja_api.enums.OrderStatus;
+import com.hashimoto1a.loja_api.exceptions.catalog.ConflictException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -60,8 +61,12 @@ public class Order {
         totalAmount = totalAmount.add(item.subtotal());
     }
 
-
-
-
+    public void cancel(){
+        if(status != OrderStatus.PENDING){
+            throw new ConflictException("Only pending orders can be canceled");
+        }
+        status = OrderStatus.CANCELED;
+        items.forEach(item -> item.getProduct().decreaseStock(item.getQuantity()));
+    }
 
 }
