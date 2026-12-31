@@ -48,6 +48,11 @@ public class OrderController {
         return services.findMine(userId(jwt), id);
     }
 
+    @PostMapping("/{id}/cancel")
+    public OrderResponse cancel(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID id){
+        return services.cancel(userId(jwt), id);
+    }
+
     private UUID userId(Jwt jwt){
         String subject = jwt.getSubject();
         if (subject == null){
