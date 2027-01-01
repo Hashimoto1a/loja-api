@@ -65,8 +65,8 @@ public class Order {
         if(status != OrderStatus.PENDING){
             throw new ConflictException("Only pending orders can be canceled");
         }
-        status = OrderStatus.CANCELED;
-        items.forEach(item -> item.getProduct().decreaseStock(item.getQuantity()));
+        status = OrderStatus.CANCELLED;
+        items.forEach(item -> item.getProduct().increaseStock(item.getQuantity()));
     }
 
 }
